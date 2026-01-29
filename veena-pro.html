@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Veena 🌸</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(180deg, #ffe3ef, #fff9fc);
+    font-family: "Segoe UI", sans-serif;
+    overflow: hidden;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    padding: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.7s ease;
+}
+
+.slide.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.card {
+    background: rgba(255,255,255,0.93);
+    border-radius: 26px;
+    padding: 30px 22px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.15);
+}
+
+h1 {
+    color: #ff4f8b;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+p {
+    font-size: 18px;
+    color: #444;
+    line-height: 1.7;
+    margin: 12px 0;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 18px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ff4f8b, #ff7aa2);
+    color: white;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+.choice {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.no {
+    background: #eee;
+    color: #555;
+}
+
+.heart {
+    position: absolute;
+    color: #ff4f8b;
+    font-size: 18px;
+    animation: floatUp 7s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Slide 1 -->
+<div class="slide active" id="slide1">
+    <div class="card">
+        <h1>Veena 🌸</h1>
+        <p>
+            Some moments feel like<br>
+            they belong in an anime…
+        </p>
+        <p>
+            A quiet pause,<br>
+            soft music,<br>
+            and a heart that wants to speak.
+        </p>
+        <button onclick="nextSlide(2)">Tap to continue ✨</button>
+    </div>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide" id="slide2">
+    <div class="card">
+        <p>
+            When I think about you,<br>
+            my world feels calmer.
+        </p>
+        <p>
+            Like standing under<br>
+            cherry blossoms,<br>
+            watching time slow down 🌸
+        </p>
+        <p>
+            I didn’t want to keep this feeling unspoken.
+        </p>
+        <button onclick="nextSlide(3)">One more thing 💖</button>
+    </div>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide" id="slide3">
+    <div class="card" id="finalCard">
+        <h1>Veena 💕</h1>
+        <p>
+            This is my honest moment…
+        </p>
+        <p style="font-size:20px; font-weight:600; color:#ff2e73;">
+            Will you go on a date with me?
+        </p>
+
+        <div class="choice">
+            <button onclick="yesClicked()">Yes 🌸</button>
+            <button class="no" onclick="noClicked()">No 🙈</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function nextSlide(num) {
+    document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+    document.getElementById('slide' + num).classList.add('active');
+}
+
+function yesClicked() {
+    document.getElementById("finalCard").innerHTML = `
+        <h1>🌸 Thank you, Veena 🌸</h1>
+        <p>
+            This feels like the beginning<br>
+            of a beautiful anime story 💕
+        </p>
+        <p>
+            I promise our date<br>
+            will be just as special ✨
+        </p>
+    `;
+}
+
+function noClicked() {
+    alert("Even quiet feelings are sincere 🌸 Thank you for listening.");
+}
+
+// floating hearts
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (14 + Math.random() * 16) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+}, 600);
+</script>
+
+</body>
+</html>
